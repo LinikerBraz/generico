@@ -1,0 +1,351 @@
+/* =========================================================
+   🎨 ESTILOS GERAIS E VARIÁVEIS
+   ========================================================= */
+:root {
+  --primary-color: #1a1a1a;       /* Cor principal (texto/elementos escuros) */
+  --secondary-color: #2d2d2d;     /* Cor secundária (efeitos e hovers) */
+  --accent-color: #8b7355;        /* Cor de destaque (detalhes e botões) */
+  --light-bg: #f8f9fa;            /* Fundo claro para seções */
+  --white: #ffffff;               /* Branco padrão */
+  --text-dark: #212529;           /* Cor do texto principal */
+  --text-muted: #6c757d;          /* Texto secundário/desabilitado */
+  --transition: all 0.3s ease;    /* Transição padrão */
+}
+
+/* Reset global */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Tipografia e comportamento base */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   🧭 NAVBAR
+   ========================================================= */
+.navbar {
+  padding: 1rem 0;
+  transition: var(--transition);
+}
+
+.logo-text {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  letter-spacing: 1px;
+}
+
+/* Links de navegação com efeito de sublinhado animado */
+.nav-link {
+  color: var(--text-dark) !important;
+  font-weight: 500;
+  margin: 0 1rem;
+  position: relative;
+  transition: var(--transition);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent-color);
+  transition: var(--transition);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* =========================================================
+   🦸 HERO SECTION
+   ========================================================= */
+.hero-section {
+  position: relative;
+  height: 100vh;
+  background: url('/images/hero-bg.jpg') center/cover no-repeat;
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 76px;
+}
+
+/* Camada escura de sobreposição */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Títulos e subtítulos */
+.hero-section h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--white);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-section .lead {
+  font-size: 1.5rem;
+  color: var(--white);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================================================
+   🔵 STATUS BADGE (Aberto/Fechado)
+   ========================================================= */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-weight: 500;
+  color: var(--white);
+  backdrop-filter: blur(5px);
+}
+
+/* Ícone animado */
+.status-icon {
+  margin-right: 8px;
+  font-size: 0.8rem;
+  animation: pulse 2s infinite;
+}
+
+.status-icon.open {
+  color: #28a745; /* Verde = Aberto */
+}
+
+.status-icon.closed {
+  color: #dc3545; /* Vermelho = Fechado */
+}
+
+/* Animação do ícone */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* =========================================================
+   📦 SEÇÕES GERAIS
+   ========================================================= */
+section {
+  padding: 5rem 0;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 2rem;
+}
+
+/* =========================================================
+   ⚙️ BOTÕES
+   ========================================================= */
+.btn-dark {
+  background-color: var(--primary-color);
+  border: none;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  transition: var(--transition);
+  border-radius: 50px;
+  color: var(--white);
+}
+
+.btn-dark:hover {
+  background-color: var(--secondary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================================================
+   🖼️ IMAGENS
+   ========================================================= */
+img {
+  transition: var(--transition);
+}
+
+img:hover {
+  transform: scale(1.05);
+}
+
+/* =========================================================
+   🌐 ÍCONES SOCIAIS
+   ========================================================= */
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background-color: var(--primary-color);
+  color: var(--white);
+  border-radius: 50%;
+  font-size: 1.5rem;
+  transition: var(--transition);
+  text-decoration: none;
+}
+
+.social-icon:hover {
+  background-color: var(--accent-color);
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================================================
+   🍽️ MENU / MODAL DE PRATOS
+   ========================================================= */
+.menu-item {
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid #dee2e6;
+  border-radius: 10px;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.menu-item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.menu-item img {
+  border-radius: 8px;
+  object-fit: cover;
+  width: 100%;
+  height: 150px;
+}
+
+/* Preço e ingredientes */
+.price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-color);
+}
+
+.ingredients-box {
+  background-color: var(--light-bg);
+  padding: 1rem;
+  border-radius: 8px;
+  border-left: 4px solid var(--accent-color);
+}
+
+.ingredients-box ul {
+  padding-left: 1.5rem;
+}
+
+.ingredients-box li {
+  margin-bottom: 0.5rem;
+  color: var(--text-muted);
+}
+
+.menu-category {
+  margin-bottom: 2rem;
+}
+
+/* =========================================================
+   🦶 RODAPÉ
+   ========================================================= */
+footer {
+  padding: 2rem 0;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* =========================================================
+   📱 RESPONSIVIDADE
+   ========================================================= */
+@media (max-width: 768px) {
+  .hero-section h1 {
+    font-size: 2rem;
+  }
+
+  .hero-section .lead {
+    font-size: 1.2rem;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .social-icons {
+    gap: 1rem;
+  }
+
+  .social-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 1.2rem;
+  }
+
+  .menu-item .col-md-3,
+  .menu-item .col-md-7,
+  .menu-item .col-md-2 {
+    margin-bottom: 1rem;
+  }
+
+  .menu-item .text-end {
+    text-align: left !important;
+  }
+}
+
+/* =========================================================
+   ✨ ANIMAÇÕES E EFETOS
+   ========================================================= */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scroll suave */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Utilitários de cor */
+.text-white {
+  color: #fff !important;
+}
+
+.text-success {
+  color: #28a745 !important;
+}
+
+.text-danger {
+  color: #dc3545 !important;
+}
